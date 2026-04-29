@@ -14,12 +14,12 @@ from ai_diffusion.api import (
     WorkflowKind,
 )
 from ai_diffusion.client import ClientEvent, resolve_arch
-from ai_diffusion.comfy_client import ComfyClient, parse_url, websocket_url
+from ai_diffusion.comfy_client import ComfyClient, _find_loras, parse_url, websocket_url
 from ai_diffusion.files import File, FileFormat, FileLibrary
 from ai_diffusion.image import Extent
 from ai_diffusion.network import NetworkError
 from ai_diffusion.platform_tools import get_cuda_devices
-from ai_diffusion.resources import ControlMode
+from ai_diffusion.resources import ControlMode, ResourceKind, resource_id
 from ai_diffusion.server import Server, ServerBackend, ServerState
 from ai_diffusion.style import Arch, Style
 from ai_diffusion.util import ensure
@@ -50,6 +50,15 @@ def make_default_work(size=512, steps=20):
         images=ImageInput.from_extent(Extent(size, size)),
         conditioning=ConditioningInput("a photo of a cat", "a photo of a dog"),
         sampling=SamplingInput("euler", "normal", cfg_scale=7.0, total_steps=steps),
+    )
+
+
+def test_find_loras_registers_illustrious_hyper_lora():
+    loras = _find_loras(["Hyper-SDXL-8steps-CFG-lora.safetensors"])
+
+    assert (
+        loras[resource_id(ResourceKind.lora, Arch.illu, "hyper")]
+        == "Hyper-SDXL-8steps-CFG-lora.safetensors"
     )
 
 

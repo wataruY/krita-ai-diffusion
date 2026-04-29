@@ -109,7 +109,10 @@
       ]
     },
     {
-      "id": "lora-hyper-sdxl",
+      "id": [
+        "lora-hyper-sdxl",
+        "lora-hyper-illu"
+      ],
       "name": "Hyper-SD LoRA (SDXL)",
       "files": [
         {

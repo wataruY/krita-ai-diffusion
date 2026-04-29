@@ -2,7 +2,7 @@ import json
 from itertools import chain
 
 import ai_diffusion.resources as res
-from ai_diffusion.resources import Arch, ModelResource
+from ai_diffusion.resources import Arch, ModelResource, ResourceId, ResourceKind
 
 from .config import result_dir
 
@@ -51,3 +51,14 @@ def test_resource_ids_exist():
             continue  # no model downloads yet
         model = res.find_resource(resource_id)
         assert model is not None, f"Resource ID {resource_id} not found"
+
+
+def test_illustrious_hyper_lora_uses_sdxl_model():
+    id = ResourceId(ResourceKind.lora, Arch.illu, "hyper")
+    model = res.find_resource(id)
+
+    assert model is not None
+    assert res.search_path(ResourceKind.lora, Arch.illu, "hyper") == [
+        "Hyper-SDXL-8steps-CFG-lora"
+    ]
+    assert model.filename == "Hyper-SDXL-8steps-CFG-lora.safetensors"
